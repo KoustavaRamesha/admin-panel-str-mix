@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="wp-content/themes/tulasi-concretes/assets/images/logo/logo.png">
+    <title>About Us - Tulasi Concretes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Lordicon Animated Icons -->
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <style>
+        :root {
+            --color-primary: #FFD700;
+            --color-primary-dark: #E6C200;
+            --color-secondary: #4A4A4A;
+            --color-dark: #1A1A1A;
+            --color-light: #F5F5F5;
+            --color-white: #FFFFFF;
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            transition: opacity 1s ease-out;
+        }
+
+        .animate-fade-in.animated {
+            opacity: 1;
+        }
+
+        .animate-slide-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-slide-left.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-slide-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-slide-right.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-scale.animated {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Stagger delays for grid items */
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            transition-delay: 0.4s;
+        }
+
+        .stagger-5 {
+            transition-delay: 0.5s;
+        }
+
+        .stagger-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* Animated Gradient Background */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--color-secondary);
+            line-height: 1.6;
+            background: linear-gradient(-45deg, #dedede, #cfcfcf, #e6e6e6, #d9d9d9, #e0e0e0);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header__top {
+            background: var(--color-dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .header__top a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .header__main {
+            padding: 16px 0;
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .logo-text span {
+            color: var(--color-primary);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .nav-menu a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--color-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn--primary {
+            background: var(--color-primary);
+            color: var(--color-dark);
+        }
+
+        .btn--primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn--secondary {
+            background: var(--color-dark);
+            color: white;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-dark) 0%, #333 100%);
+            padding: 180px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 600px;
+            height: 600px;
+            background: var(--color-primary);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .page-header__subtitle {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--color-primary);
+            color: var(--color-dark);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .page-header__title {
+            color: white;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 16px;
+        }
+
+        .page-header__desc {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section--gray {
+            background: var(--color-light);
+        }
+
+        /* Story Section */
+        .story-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-dark) 100%);
+        }
+
+        .story-image__badge {
+            position: absolute;
+            bottom: -20px;
+            right: 30px;
+            background: var(--color-primary);
+            color: var(--color-dark);
+            padding: 20px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .story-image__badge-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .story-image__badge-text {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .story-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .story-content p {
+            margin-bottom: 16px;
+            color: #6B6B6B;
+        }
+
+        /* Mission Vision */
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--color-primary);
+        }
+
+        .mv-card__icon {
+            width: 70px;
+            height: 70px;
+            background: var(--color-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .mv-card h3 {
+            margin-bottom: 16px;
+        }
+
+        .mv-card p {
+            color: #6B6B6B;
+        }
+
+        /* Values */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .value-card__icon {
+            width: 60px;
+            height: 60px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 16px;
+        }
+
+        .value-card h4 {
+            font-size: 16px;
+        }
+
+        /* Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member__image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-dark) 100%);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .team-member h4 {
+            margin-bottom: 4px;
+        }
+
+        .team-member p {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 0 24px;
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 40px;
+        }
+
+        .footer__title {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            position: relative;
+        }
+
+        .footer__title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--color-primary);
+        }
+
+        .footer__links {
+            list-style: none;
+        }
+
+        .footer__links li {
+            margin-bottom: 8px;
+        }
+
+        .footer__links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .footer__links a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer__bottom {
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1024px) {
+
+            .story-section,
+            .mv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid,
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .values-grid,
+            .team-grid,
+            .footer__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__top">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    📞 <a href="tel:+911234567890">+91 12345 67890</a>
+                    <span style="margin-left: 20px;">✉️ <a
+                            href="mailto:info@tulasiconcretes.com">info@tulasiconcretes.com</a></span>
+                </div>
+
+            </div>
+        </div>
+        <div class="header__main">
+            <div class="container">
+                <div class="header__inner">
+                    <a href="preview.html" class="logo">
+                        <img src="wp-content/themes/tulasi-concretes/assets/images/logo/logo.png"
+                            alt="Tulasi Concretes">
+                        <span class="logo-text">Tulasi <span>Concretes</span></span>
+                    </a>
+                    <nav class="nav">
+                        <ul class="nav-menu">
+                            <li><a href="preview.html">Home</a></li>
+                            <li><a href="preview-about.html" class="active">About Us</a></li>
+                            <li><a href="preview-services.html">Services</a></li>
+                            <li><a href="preview-projects.html">Projects</a></li>
+                            <li><a href="preview-contact.html">Contact</a></li>
+                        </ul>
+                        <a href="preview-contact.html" class="btn btn--primary">Get Quote</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <span class="page-header__subtitle animate-on-scroll">Who We Are</span>
+            <h1 class="page-header__title animate-on-scroll">Building Trust Since 2009</h1>
+            <p class="page-header__desc animate-on-scroll">Learn about our journey, our mission, and the team behind
+                Tulasi Concretes.</p>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="section">
+        <div class="container">
+            <div class="story-section">
+                <div class="story-image animate-slide-left">
+                    <div class="story-image__badge">
+                        <span class="story-image__badge-number">20+</span>
+                        <span class="story-image__badge-text">Years of Excellence</span>
+                    </div>
+                </div>
+                <div class="story-content animate-slide-right">
+                    <span
+                        style="color: var(--color-primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 13px;">Our
+                        Story</span>
+                    <h2>From Humble Beginnings to Industry Leaders</h2>
+                    <p>Tulasi Concretes was founded in 2009 with a simple vision: to provide the highest quality
+                        concrete solutions while maintaining the integrity and values of a family-owned business.</p>
+                    <p>What started as a small ready-mix concrete operation has grown into one of the region's most
+                        trusted construction partners. Our journey has been built on a foundation of quality,
+                        reliability, and customer satisfaction.</p>
+                    <p>Today, we serve hundreds of clients across residential, commercial, and industrial sectors, but
+                        our commitment to excellence remains unchanged. Every project, big or small, receives the same
+                        attention to detail and dedication that has defined us from the beginning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="section section--gray">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card animate-slide-left">
+                    <div class="mv-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/osuxyevn.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:42px;height:42px"></lord-icon>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To deliver superior concrete solutions that exceed client expectations while maintaining the
+                        highest standards of quality, safety, and environmental responsibility. We strive to be the
+                        preferred partner for all concrete construction needs in our community.</p>
+                </div>
+                <div class="mv-card animate-slide-right">
+                    <div class="mv-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/wloilxuq.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:42px;height:42px"></lord-icon>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To be recognized as the leading concrete solutions provider, known for innovation,
+                        sustainability, and uncompromising quality. We envision a future where our work contributes to
+                        building stronger, more resilient communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 48px;">
+                <span
+                    style="color: var(--color-primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 13px;">What
+                    Drives Us</span>
+                <h2>Our Core Values</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card animate-scale stagger-1">
+                    <div class="value-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/egiwmiit.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:36px;height:36px"></lord-icon>
+                    </div>
+                    <h4>Quality First</h4>
+                </div>
+                <div class="value-card animate-scale stagger-2">
+                    <div class="value-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/zpxybbhl.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:36px;height:36px"></lord-icon>
+                    </div>
+                    <h4>Integrity</h4>
+                </div>
+                <div class="value-card animate-scale stagger-3">
+                    <div class="value-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/gqzfzudq.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:36px;height:36px"></lord-icon>
+                    </div>
+                    <h4>Innovation</h4>
+                </div>
+                <div class="value-card animate-scale stagger-4">
+                    <div class="value-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/hjeefwhm.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:36px;height:36px"></lord-icon>
+                    </div>
+                    <h4>Safety</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section section--gray">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 48px;">
+                <span
+                    style="color: var(--color-primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 13px;">Meet
+                    the Experts</span>
+                <h2>Our Leadership Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member animate-on-scroll stagger-1">
+                    <div class="team-member__image">R</div>
+                    <h4>Rajesh Tulasi</h4>
+                    <p>Founder & CEO</p>
+                </div>
+                <div class="team-member animate-on-scroll stagger-2">
+                    <div class="team-member__image">P</div>
+                    <h4>Priya Mehta</h4>
+                    <p>Operations Director</p>
+                </div>
+                <div class="team-member animate-on-scroll stagger-3">
+                    <div class="team-member__image">A</div>
+                    <h4>Amit Kumar</h4>
+                    <p>Technical Head</p>
+                </div>
+                <div class="team-member animate-on-scroll stagger-4">
+                    <div class="team-member__image">S</div>
+                    <h4>Sunita Rao</h4>
+                    <p>Quality Manager</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div>
+                    <div class="logo" style="margin-bottom: 20px;">
+                        <img src="wp-content/themes/tulasi-concretes/assets/images/logo/logo.png" alt="Tulasi Concretes"
+                            style="height: 50px;">
+                        <span class="logo-text" style="color: white;">Tulasi <span>Concretes</span></span>
+                    </div>
+                    <p>Your trusted partner for quality concrete solutions since 2009.</p>
+                </div>
+                <div>
+                    <h4 class="footer__title">Quick Links</h4>
+                    <ul class="footer__links">
+                        <li><a href="preview.html">Home</a></li>
+                        <li><a href="preview-about.html">About Us</a></li>
+                        <li><a href="preview-services.html">Services</a></li>
+                        <li><a href="preview-projects.html">Projects</a></li>
+                        <li><a href="preview-contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer__title">Services</h4>
+                    <ul class="footer__links">
+                        <li><a href="#">Ready-Mix Concrete</a></li>
+                        <li><a href="#">Concrete Slabs</a></li>
+                        <li><a href="#">Foundation Work</a></li>
+                        <li><a href="#">Flooring Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer__title">Contact</h4>
+                    <p>📍 123 Construction Road, Industrial Area</p>
+                    <p>📞 +91 12345 67890</p>
+                    <p>✉️ info@tulasiconcretes.com</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 Tulasi Concretes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Select all elements with animation classes
+            const animatedElements = document.querySelectorAll('.animate-on-scroll, .animate-fade-in, .animate-slide-left, .animate-slide-right, .animate-scale');
+
+            // Create Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        // Optional: stop observing after animation
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe each element
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+
+</html>

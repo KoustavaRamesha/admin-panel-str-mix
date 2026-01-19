@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="wp-content/themes/tulasi-concretes/assets/images/logo/logo.png">
+    <title>Contact Us - Tulasi Concretes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Lordicon Animated Icons -->
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <style>
+        :root {
+            --color-primary: #FFD700;
+            --color-primary-dark: #E6C200;
+            --color-secondary: #4A4A4A;
+            --color-dark: #1A1A1A;
+            --color-light: #F5F5F5;
+            --color-white: #FFFFFF;
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            transition: opacity 1s ease-out;
+        }
+
+        .animate-fade-in.animated {
+            opacity: 1;
+        }
+
+        .animate-slide-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-slide-left.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-slide-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-slide-right.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-scale.animated {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Stagger delays for grid items */
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            transition-delay: 0.4s;
+        }
+
+        .stagger-5 {
+            transition-delay: 0.5s;
+        }
+
+        .stagger-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* Animated Gradient Background */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--color-secondary);
+            line-height: 1.6;
+            background: linear-gradient(-45deg, #dedede, #cfcfcf, #e6e6e6, #d9d9d9, #e0e0e0);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header__top {
+            background: var(--color-dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .header__top a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .header__main {
+            padding: 16px 0;
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .logo-text span {
+            color: var(--color-primary);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .nav-menu a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--color-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn--primary {
+            background: var(--color-primary);
+            color: var(--color-dark);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--color-dark) 0%, #333 100%);
+            padding: 180px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 600px;
+            height: 600px;
+            background: var(--color-primary);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .page-header__subtitle {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--color-primary);
+            color: var(--color-dark);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .page-header__title {
+            color: white;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 16px;
+        }
+
+        .page-header__desc {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section--gray {
+            background: var(--color-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-card {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-card__icon {
+            width: 60px;
+            height: 60px;
+            background: var(--color-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .contact-card h4 {
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: #6B6B6B;
+            margin: 0;
+        }
+
+        .contact-card a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form h3 {
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--color-light);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .map-section {
+            height: 400px;
+            background: var(--color-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 18px;
+        }
+
+        .footer {
+            background: var(--color-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 0 24px;
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 40px;
+        }
+
+        .footer__title {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            position: relative;
+        }
+
+        .footer__title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--color-primary);
+        }
+
+        .footer__links {
+            list-style: none;
+        }
+
+        .footer__links li {
+            margin-bottom: 8px;
+        }
+
+        .footer__links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .footer__links a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer__bottom {
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1024px) {
+
+            .contact-grid,
+            .form-row,
+            .footer__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__top">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>📞 <a href="tel:+911234567890">+91 12345 67890</a> <span style="margin-left: 20px;">✉️ <a
+                            href="mailto:info@tulasiconcretes.com">info@tulasiconcretes.com</a></span></div>
+
+            </div>
+        </div>
+        <div class="header__main">
+            <div class="container">
+                <div class="header__inner">
+                    <a href="preview.html" class="logo">
+                        <img src="wp-content/themes/tulasi-concretes/assets/images/logo/logo.png"
+                            alt="Tulasi Concretes">
+                        <span class="logo-text">Tulasi <span>Concretes</span></span>
+                    </a>
+                    <nav class="nav">
+                        <ul class="nav-menu">
+                            <li><a href="preview.html">Home</a></li>
+                            <li><a href="preview-about.html">About Us</a></li>
+                            <li><a href="preview-services.html">Services</a></li>
+                            <li><a href="preview-projects.html">Projects</a></li>
+                            <li><a href="preview-contact.html" class="active">Contact</a></li>
+                        </ul>
+                        <a href="preview-contact.html" class="btn btn--primary">Get Quote</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <span class="page-header__subtitle animate-on-scroll">Get in Touch</span>
+            <h1 class="page-header__title animate-on-scroll">Contact Us</h1>
+            <p class="page-header__desc animate-on-scroll">Have a question or want to discuss your project? We're here
+                to help.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <div class="contact-card animate-slide-left stagger-1">
+                        <div class="contact-card__icon">
+                            <lord-icon src="https://cdn.lordicon.com/surcxhka.json" trigger="hover"
+                                colors="primary:#1A1A1A" style="width:32px;height:32px"></lord-icon>
+                        </div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>123 Construction Road,<br>Industrial Area, City - 123456</p>
+                        </div>
+                    </div>
+                    <div class="contact-card animate-slide-left stagger-2">
+                        <div class="contact-card__icon">
+                            <lord-icon src="https://cdn.lordicon.com/tftaqjwp.json" trigger="hover"
+                                colors="primary:#1A1A1A" style="width:32px;height:32px"></lord-icon>
+                        </div>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <p><a href="tel:+911234567890">+91 12345 67890</a></p>
+                            <p><a href="tel:+911234567891">+91 12345 67891</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-card animate-slide-left stagger-3">
+                        <div class="contact-card__icon">
+                            <lord-icon src="https://cdn.lordicon.com/dijjwnjs.json" trigger="hover"
+                                colors="primary:#1A1A1A" style="width:32px;height:32px"></lord-icon>
+                        </div>
+                        <div>
+                            <h4>Email Address</h4>
+                            <p><a href="mailto:info@tulasiconcretes.com">info@tulasiconcretes.com</a></p>
+                            <p><a href="mailto:sales@tulasiconcretes.com">sales@tulasiconcretes.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-card animate-slide-left stagger-4">
+                        <div class="contact-card__icon">
+                            <lord-icon src="https://cdn.lordicon.com/kbtmbyzy.json" trigger="hover"
+                                colors="primary:#1A1A1A" style="width:32px;height:32px"></lord-icon>
+                        </div>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Monday - Saturday: 8:00 AM - 6:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form animate-slide-right">
+                    <h3>Send Us a Message</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Service Interested In</label>
+                                <select id="service" name="service">
+                                    <option value="">Select a service</option>
+                                    <option value="ready-mix">Ready-Mix Concrete</option>
+                                    <option value="slabs">Concrete Slabs</option>
+                                    <option value="foundation">Foundation Work</option>
+                                    <option value="flooring">Flooring Solutions</option>
+                                    <option value="repairs">Concrete Repairs</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="map-section">
+        🗺️ Google Maps Embed (Configure via WordPress Customizer)
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div>
+                    <div class="logo" style="margin-bottom: 20px;">
+                        <img src="wp-content/themes/tulasi-concretes/assets/images/logo/logo.png" alt="Tulasi Concretes"
+                            style="height: 50px;">
+                        <span class="logo-text" style="color: white;">Tulasi <span>Concretes</span></span>
+                    </div>
+                    <p>Your trusted partner for quality concrete solutions since 2009.</p>
+                </div>
+                <div>
+                    <h4 class="footer__title">Quick Links</h4>
+                    <ul class="footer__links">
+                        <li><a href="preview.html">Home</a></li>
+                        <li><a href="preview-about.html">About Us</a></li>
+                        <li><a href="preview-services.html">Services</a></li>
+                        <li><a href="preview-contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer__title">Services</h4>
+                    <ul class="footer__links">
+                        <li><a href="#">Ready-Mix Concrete</a></li>
+                        <li><a href="#">Concrete Slabs</a></li>
+                        <li><a href="#">Foundation Work</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer__title">Contact</h4>
+                    <p>📍 123 Construction Road</p>
+                    <p>📞 +91 12345 67890</p>
+                    <p>✉️ info@tulasiconcretes.com</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 Tulasi Concretes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Select all elements with animation classes
+            const animatedElements = document.querySelectorAll('.animate-on-scroll, .animate-fade-in, .animate-slide-left, .animate-slide-right, .animate-scale');
+
+            // Create Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        // Optional: stop observing after animation
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe each element
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+
+</html>

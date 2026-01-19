@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="wp-content/themes/tulasi-concretes/assets/images/logo/logo.png">
+    <title>Tulasi Concretes - Quality Concrete Solutions</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Lordicon Animated Icons -->
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <style>
+        :root {
+            --color-primary: #FFD700;
+            --color-primary-dark: #E6C200;
+            --color-secondary: #4A4A4A;
+            --color-dark: #1A1A1A;
+            --color-light: #F5F5F5;
+            --color-white: #FFFFFF;
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            transition: opacity 1s ease-out;
+        }
+
+        .animate-fade-in.animated {
+            opacity: 1;
+        }
+
+        .animate-slide-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-slide-left.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-slide-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-slide-right.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-scale.animated {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Stagger delays for grid items */
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            transition-delay: 0.4s;
+        }
+
+        .stagger-5 {
+            transition-delay: 0.5s;
+        }
+
+        .stagger-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* Animated Gradient Background */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--color-secondary);
+            line-height: 1.6;
+            background: linear-gradient(-45deg, #dedede, #cfcfcf, #e6e6e6, #d9d9d9, #e0e0e0);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header__top {
+            background: var(--color-dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .header__top a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .header__main {
+            padding: 16px 0;
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .logo-text span {
+            color: var(--color-primary);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .nav-menu a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn--primary {
+            background: var(--color-primary);
+            color: var(--color-dark);
+        }
+
+        .btn--primary:hover {
+            background: var(--color-primary-dark);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn--secondary {
+            background: var(--color-dark);
+            color: white;
+        }
+
+        .btn--outline {
+            background: transparent;
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn--lg {
+            padding: 16px 32px;
+            font-size: 16px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 130px;
+            background: linear-gradient(135deg, var(--color-dark) 0%, #333 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: var(--color-primary);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero__subtitle {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--color-primary);
+            color: var(--color-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+        }
+
+        .hero__title {
+            color: white;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero__title span {
+            color: var(--color-primary);
+        }
+
+        .hero__desc {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+
+        .hero__buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero__stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero__stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .hero__stat-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section--gray {
+            background: var(--color-light);
+        }
+
+        .section--dark {
+            background: var(--color-dark);
+            color: white;
+        }
+
+        .section--dark h2,
+        .section--dark h3 {
+            color: white;
+        }
+
+        .section__header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section__subtitle {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .section__title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 16px;
+        }
+
+        .section__desc {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #6B6B6B;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 32px;
+        }
+
+        .grid--3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid--4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        @media (max-width: 1024px) {
+
+            .grid--3,
+            .grid--4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .grid--3,
+            .grid--4 {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hero__stats {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        /* Service Card */
+        .service-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--color-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card__icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary);
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 32px;
+        }
+
+        .service-card__title {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .service-card__desc {
+            color: #6B6B6B;
+            margin-bottom: 24px;
+        }
+
+        .service-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Project Card */
+        .project-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-dark) 100%);
+        }
+
+        .project-card__overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 26, 26, 0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+        }
+
+        .project-card__category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--color-primary);
+            color: var(--color-dark);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            align-self: flex-start;
+        }
+
+        .project-card__title {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .project-card__desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .testimonial-card__quote {
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            font-size: 48px;
+            color: var(--color-primary);
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-card__content {
+            font-size: 16px;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-card__author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .testimonial-card__avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-dark);
+            font-weight: 700;
+            font-size: 24px;
+            border: 3px solid var(--color-primary);
+        }
+
+        .testimonial-card__name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .testimonial-card__role {
+            font-size: 14px;
+            color: #6B6B6B;
+        }
+
+        .testimonial-card__rating {
+            color: var(--color-primary);
+            margin-top: 4px;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .cta__title {
+            color: var(--color-dark);
+            margin-bottom: 16px;
+        }
+
+        .cta__desc {
+            color: var(--color-dark);
+            opacity: 0.8;
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        .cta__buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 80px 0 24px;
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 1024px) {
+            .footer__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer__title {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 24px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer__title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--color-primary);
+        }
+
+        .footer__links {
+            list-style: none;
+        }
+
+        .footer__links li {
+            margin-bottom: 8px;
+        }
+
+        .footer__links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer__links a:hover {
+            color: var(--color-primary);
+            padding-left: 8px;
+        }
+
+        .footer__bottom {
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 32px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__top">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    📞 <a href="tel:+911234567890">+91 12345 67890</a>
+                    <span style="margin-left: 20px;">✉️ <a
+                            href="mailto:info@tulasiconcretes.com">info@tulasiconcretes.com</a></span>
+                </div>
+
+            </div>
+        </div>
+        <div class="header__main">
+            <div class="container">
+                <div class="header__inner">
+                    <a href="#" class="logo">
+                        <img src="wp-content/themes/tulasi-concretes/assets/images/logo/logo.png"
+                            alt="Tulasi Concretes">
+                        <span class="logo-text">Tulasi <span>Concretes</span></span>
+                    </a>
+                    <nav class="nav">
+                        <ul class="nav-menu">
+                            <li><a href="preview.html" class="active">Home</a></li>
+                            <li><a href="preview-about.html">About Us</a></li>
+                            <li><a href="preview-services.html">Services</a></li>
+                            <li><a href="preview-projects.html">Projects</a></li>
+                            <li><a href="preview-contact.html">Contact</a></li>
+                        </ul>
+                        <a href="preview-contact.html" class="btn btn--primary">Get Quote</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero__content">
+                <span class="hero__subtitle">Building Strong Foundations</span>
+                <h1 class="hero__title">
+                    Quality <span>Concrete</span> Solutions for Every <span>Project</span>
+                </h1>
+                <p class="hero__desc">
+                    Tulasi Concretes delivers premium ready-mix concrete, expert construction services, and reliable
+                    solutions for residential and commercial projects.
+                </p>
+                <div class="hero__buttons">
+                    <a href="preview-contact.html" class="btn btn--primary btn--lg">Get Free Quote →</a>
+                    <a href="preview-projects.html" class="btn btn--outline btn--lg">View Projects</a>
+                </div>
+                <div class="hero__stats">
+                    <div>
+                        <div class="hero__stat-number">20+</div>
+                        <div class="hero__stat-label">Years Experience</div>
+                    </div>
+                    <div>
+                        <div class="hero__stat-number">500+</div>
+                        <div class="hero__stat-label">Projects Completed</div>
+                    </div>
+                    <div>
+                        <div class="hero__stat-number">200+</div>
+                        <div class="hero__stat-label">Happy Clients</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section section--gray">
+        <div class="container">
+            <div class="section__header animate-on-scroll">
+                <span class="section__subtitle">What We Offer</span>
+                <h2 class="section__title">Our Concrete Services</h2>
+                <p class="section__desc">We provide comprehensive concrete solutions for residential, commercial, and
+                    industrial projects with unmatched quality and reliability.</p>
+            </div>
+
+            <div class="grid grid--3">
+                <div class="service-card animate-on-scroll stagger-1">
+                    <div class="service-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/ofwpzftr.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:42px;height:42px"></lord-icon>
+                    </div>
+                    <h3 class="service-card__title">Ready-Mix Concrete</h3>
+                    <p class="service-card__desc">High-quality ready-mix concrete delivered fresh to your construction
+                        site, ensuring perfect consistency every time.</p>
+                    <a href="#" class="service-card__link">Learn More →</a>
+                </div>
+                <div class="service-card animate-on-scroll stagger-2">
+                    <div class="service-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/ssvybplt.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:42px;height:42px"></lord-icon>
+                    </div>
+                    <h3 class="service-card__title">Concrete Slabs</h3>
+                    <p class="service-card__desc">Durable concrete slab solutions for driveways, patios, and commercial
+                        flooring applications.</p>
+                    <a href="#" class="service-card__link">Learn More →</a>
+                </div>
+                <div class="service-card animate-on-scroll stagger-3">
+                    <div class="service-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/cnpvyndp.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:42px;height:42px"></lord-icon>
+                    </div>
+                    <h3 class="service-card__title">Foundation Work</h3>
+                    <p class="service-card__desc">Expert foundation services for residential and commercial buildings,
+                        built to last generations.</p>
+                    <a href="#" class="service-card__link">Learn More →</a>
+                </div>
+                <div class="service-card animate-on-scroll stagger-4">
+                    <div class="service-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/nocovwne.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:42px;height:42px"></lord-icon>
+                    </div>
+                    <h3 class="service-card__title">Flooring Solutions</h3>
+                    <p class="service-card__desc">Industrial and decorative concrete flooring with various finish
+                        options and textures.</p>
+                    <a href="#" class="service-card__link">Learn More →</a>
+                </div>
+                <div class="service-card animate-on-scroll stagger-5">
+                    <div class="service-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/lzgmgrnn.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:42px;height:42px"></lord-icon>
+                    </div>
+                    <h3 class="service-card__title">Concrete Repairs</h3>
+                    <p class="service-card__desc">Professional repair and restoration services to extend the life of
+                        your concrete structures.</p>
+                    <a href="#" class="service-card__link">Learn More →</a>
+                </div>
+                <div class="service-card animate-on-scroll stagger-6">
+                    <div class="service-card__icon">
+                        <lord-icon src="https://cdn.lordicon.com/yxyampao.json" trigger="hover" colors="primary:#1A1A1A"
+                            style="width:42px;height:42px"></lord-icon>
+                    </div>
+                    <h3 class="service-card__title">Custom Projects</h3>
+                    <p class="service-card__desc">Tailored concrete solutions for unique architectural and construction
+                        requirements.</p>
+                    <a href="#" class="service-card__link">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="text-center mt-2">
+                <a href="#" class="btn btn--secondary animate-on-scroll">View All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section__header animate-on-scroll">
+                <span class="section__subtitle">Our Portfolio</span>
+                <h2 class="section__title">Featured Projects</h2>
+                <p class="section__desc">Explore our latest completed projects showcasing our expertise in concrete
+                    construction and innovation.</p>
+            </div>
+
+            <div class="grid grid--3">
+                <div class="project-card animate-scale stagger-1">
+                    <div class="project-card__overlay">
+                        <span class="project-card__category">Commercial</span>
+                        <h3 class="project-card__title">Commercial Complex Foundation</h3>
+                        <p class="project-card__desc">Mumbai, Maharashtra</p>
+                    </div>
+                </div>
+                <div class="project-card animate-scale stagger-2">
+                    <div class="project-card__overlay">
+                        <span class="project-card__category">Infrastructure</span>
+                        <h3 class="project-card__title">Residential Colony Roads</h3>
+                        <p class="project-card__desc">Pune, Maharashtra</p>
+                    </div>
+                </div>
+                <div class="project-card animate-scale stagger-3">
+                    <div class="project-card__overlay">
+                        <span class="project-card__category">Industrial</span>
+                        <h3 class="project-card__title">Industrial Warehouse Floor</h3>
+                        <p class="project-card__desc">Hyderabad, Telangana</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-2">
+                <a href="#" class="btn btn--primary animate-on-scroll">View All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section section--dark">
+        <div class="container">
+            <div class="section__header animate-on-scroll">
+                <span class="section__subtitle">Client Testimonials</span>
+                <h2 class="section__title">What Our Clients Say</h2>
+                <p class="section__desc" style="color: rgba(255,255,255,0.7);">Hear from our satisfied clients about
+                    their experience working with Tulasi Concretes.</p>
+            </div>
+
+            <div class="grid grid--3">
+                <div class="testimonial-card animate-slide-left stagger-1">
+                    <span class="testimonial-card__quote">"</span>
+                    <p class="testimonial-card__content">Tulasi Concretes delivered exceptional quality for our
+                        commercial project. Their attention to detail and timely delivery exceeded our expectations.</p>
+                    <div class="testimonial-card__author">
+                        <div class="testimonial-card__avatar">R</div>
+                        <div>
+                            <div class="testimonial-card__name">Rajesh Kumar</div>
+                            <div class="testimonial-card__role">Kumar Builders Pvt Ltd</div>
+                            <div class="testimonial-card__rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll stagger-2">
+                    <span class="testimonial-card__quote">"</span>
+                    <p class="testimonial-card__content">The team was professional from start to finish. Their ready-mix
+                        concrete quality is outstanding, and I highly recommend their services.</p>
+                    <div class="testimonial-card__author">
+                        <div class="testimonial-card__avatar">P</div>
+                        <div>
+                            <div class="testimonial-card__name">Priya Sharma</div>
+                            <div class="testimonial-card__role">Sharma Constructions</div>
+                            <div class="testimonial-card__rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-slide-right stagger-3">
+                    <span class="testimonial-card__quote">"</span>
+                    <p class="testimonial-card__content">We have been working with Tulasi Concretes for over 5 years.
+                        Their consistency and reliability make them our go-to concrete supplier.</p>
+                    <div class="testimonial-card__author">
+                        <div class="testimonial-card__avatar">M</div>
+                        <div>
+                            <div class="testimonial-card__name">Mohammed Ali</div>
+                            <div class="testimonial-card__role">Ali Infrastructure</div>
+                            <div class="testimonial-card__rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta__title">Ready to Start Your Project?</h2>
+            <p class="cta__desc">Contact us today for a free consultation and quote. Our expert team is ready to help
+                bring your vision to life.</p>
+            <div class="cta__buttons">
+                <a href="#" class="btn btn--secondary btn--lg">Contact Us</a>
+                <a href="#" class="btn" style="background: white; color: var(--color-dark);">📞 Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div>
+                    <div class="logo" style="margin-bottom: 24px;">
+                        <img src="wp-content/themes/tulasi-concretes/assets/images/logo/logo.png" alt="Tulasi Concretes"
+                            style="height: 50px;">
+                        <span class="logo-text" style="color: white;">Tulasi <span>Concretes</span></span>
+                    </div>
+                    <p style="margin-bottom: 24px;">Your trusted partner for quality concrete solutions. We deliver
+                        excellence in every pour, building strong foundations for your dreams.</p>
+                </div>
+                <div>
+                    <h4 class="footer__title">Quick Links</h4>
+                    <ul class="footer__links">
+                        <li><a href="preview.html">Home</a></li>
+                        <li><a href="preview-about.html">About Us</a></li>
+                        <li><a href="preview-services.html">Our Services</a></li>
+                        <li><a href="preview-projects.html">Projects</a></li>
+                        <li><a href="preview-contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer__title">Our Services</h4>
+                    <ul class="footer__links">
+                        <li><a href="preview-services.html">Ready-Mix Concrete</a></li>
+                        <li><a href="preview-services.html">Concrete Slabs</a></li>
+                        <li><a href="preview-services.html">Foundation Work</a></li>
+                        <li><a href="preview-services.html">Flooring Solutions</a></li>
+                        <li><a href="preview-services.html">Concrete Repairs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer__title">Contact Us</h4>
+                    <p style="margin-bottom: 12px;">📍 123 Construction Road, Industrial Area, City - 123456</p>
+                    <p style="margin-bottom: 12px;">📞 +91 12345 67890</p>
+                    <p style="margin-bottom: 12px;">✉️ info@tulasiconcretes.com</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2026 Tulasi Concretes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Select all elements with animation classes
+            const animatedElements = document.querySelectorAll('.animate-on-scroll, .animate-fade-in, .animate-slide-left, .animate-slide-right, .animate-scale');
+
+            // Create Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        // Optional: stop observing after animation
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe each element
+            animatedElements.forEach(el => observer.observe(el));
+
+            // Counter animation for stats
+            const counters = document.querySelectorAll('.hero__stat-number, .stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.innerText);
+                if (isNaN(target)) return;
+
+                const increment = target / 50;
+                let current = 0;
+
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.innerText = Math.ceil(current) + '+';
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target + '+';
+                    }
+                };
+
+                // Start counter when in view
+                const counterObserver = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        updateCounter();
+                        counterObserver.unobserve(counter);
+                    }
+                }, { threshold: 0.5 });
+
+                counterObserver.observe(counter);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
